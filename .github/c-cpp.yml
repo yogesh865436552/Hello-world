@@ -1,0 +1,15 @@
+name: C Build and Run
+on: [push] # This tells GitHub: "Run every time I push code"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Compile C program
+        run: gcc hello.c -o hello
+
+      - name: Run the program
+        run: ./hello
